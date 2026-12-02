@@ -51,6 +51,7 @@
 - [05 Болжам қатесі](docs/ui/screens/05-forecast-error.png)
 - [06 Болжамдар тізімі](docs/ui/screens/06-forecast-list.png)
 - [07 Ескертулер](docs/ui/screens/07-alerts.png)
+- [Интерфейсті бағалау (сыныптас тексеруі)](docs/ui/evaluation.md)
 
 Т1–Т8 = жоғарыдағы «Талаптар» тізімінің нөмірлері.
 
