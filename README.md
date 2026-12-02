@@ -35,6 +35,7 @@
 - [DFD: 1-деңгей (2.0 Кептеліс болжамын құру)](docs/analysis/dfd-level1.png)
 - [ERD](docs/database/erd.png)
 - [SQL схема және тестілік деректер](docs/database/schema.sql)
+- [SQL сұраныстардың нәтижесі (PostgreSQL 17, db<>fiddle)](docs/database/query-results.png)
 
 Диаграммалар docs/analysis/ папкасында орналасқан.
 
