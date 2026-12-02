@@ -21,6 +21,7 @@ CREATE TABLE users (
     user_id   INTEGER PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
     email     VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
     role_id   INTEGER NOT NULL,
     FOREIGN KEY (role_id) REFERENCES roles (role_id)
 );
@@ -42,13 +43,15 @@ CREATE TABLE traffic_measurements (
     FOREIGN KEY (segment_id) REFERENCES road_segments (segment_id)
 );
 
--- 5. Болжамдар (DFD: D2)
+-- 5. Болжамдар (DFD: D2). status: pending - есептелуде, ready - дайын, failed - қате
 CREATE TABLE forecasts (
     forecast_id  INTEGER PRIMARY KEY,
     user_id      INTEGER NOT NULL,
     period_start TIMESTAMP NOT NULL,
     period_end   TIMESTAMP NOT NULL,
     created_at   TIMESTAMP NOT NULL,
+    status       VARCHAR(20) NOT NULL DEFAULT 'pending'
+                 CHECK (status IN ('pending', 'ready', 'failed')),
     FOREIGN KEY (user_id) REFERENCES users (user_id)
 );
 
@@ -83,12 +86,13 @@ INSERT INTO roles (role_id, role_name) VALUES
     (3, 'Қала жоспарлаушысы'),
     (4, 'Әкімші');
 
-INSERT INTO users (user_id, full_name, email, role_id) VALUES
-    (1, 'Айдар Серіков',     'aidar@traffic.kz',  1),
-    (2, 'Мадина Ахметова',   'madina@traffic.kz', 1),
-    (3, 'Ержан Нұрланов',    'erzhan@traffic.kz', 2),
-    (4, 'Гүлнар Омарова',    'gulnar@traffic.kz', 3),
-    (5, 'Дәурен Қасымов',    'dauren@traffic.kz', 4);
+-- password_hash: демо хэштер (нақты құпия сөз сақталмайды)
+INSERT INTO users (user_id, full_name, email, password_hash, role_id) VALUES
+    (1, 'Айдар Серіков',     'aidar@traffic.kz',  '$2b$10$demo.hash.aidar',  1),
+    (2, 'Мадина Ахметова',   'madina@traffic.kz', '$2b$10$demo.hash.madina', 1),
+    (3, 'Ержан Нұрланов',    'erzhan@traffic.kz', '$2b$10$demo.hash.erzhan', 2),
+    (4, 'Гүлнар Омарова',    'gulnar@traffic.kz', '$2b$10$demo.hash.gulnar', 3),
+    (5, 'Дәурен Қасымов',    'dauren@traffic.kz', '$2b$10$demo.hash.dauren', 4);
 
 INSERT INTO road_segments (segment_id, segment_name, district) VALUES
     (1, 'Әл-Фараби даңғылы', 'Бостандық'),
@@ -104,11 +108,13 @@ INSERT INTO traffic_measurements (measurement_id, segment_id, measured_at, avg_s
     (4, 3, '2026-11-20 08:00:00', 31.7,  720),
     (5, 4, '2026-11-20 08:00:00', 22.3, 1010);
 
-INSERT INTO forecasts (forecast_id, user_id, period_start, period_end, created_at) VALUES
-    (1, 1, '2026-11-23 07:00:00', '2026-11-23 10:00:00', '2026-11-22 20:15:00'),
-    (2, 1, '2026-11-23 17:00:00', '2026-11-23 20:00:00', '2026-11-22 20:20:00'),
-    (3, 2, '2026-11-24 07:00:00', '2026-11-24 10:00:00', '2026-11-23 19:40:00'),
-    (4, 2, '2026-11-24 17:00:00', '2026-11-24 20:00:00', '2026-11-23 19:45:00');
+INSERT INTO forecasts (forecast_id, user_id, period_start, period_end, created_at, status) VALUES
+    (1, 1, '2026-11-23 07:00:00', '2026-11-23 10:00:00', '2026-11-22 20:15:00', 'ready'),
+    (2, 1, '2026-11-23 17:00:00', '2026-11-23 20:00:00', '2026-11-22 20:20:00', 'ready'),
+    (3, 2, '2026-11-24 07:00:00', '2026-11-24 10:00:00', '2026-11-23 19:40:00', 'ready'),
+    (4, 2, '2026-11-24 17:00:00', '2026-11-24 20:00:00', '2026-11-23 19:45:00', 'ready'),
+    (5, 1, '2026-11-25 07:00:00', '2026-11-25 10:00:00', '2026-11-24 21:00:00', 'pending'),
+    (6, 2, '2026-11-26 07:00:00', '2026-11-26 10:00:00', '2026-11-25 20:10:00', 'failed');
 
 INSERT INTO forecast_segments (forecast_id, segment_id, congestion_level, predicted_speed) VALUES
     (1, 1, 4, 15.0),

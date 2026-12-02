@@ -35,5 +35,44 @@
 - [DFD: 1-деңгей (2.0 Кептеліс болжамын құру)](docs/analysis/dfd-level1.png)
 - [ERD](docs/database/erd.png)
 - [SQL схема және тестілік деректер](docs/database/schema.sql)
+- [SQL сұраныстардың нәтижесі (PostgreSQL 17, db<>fiddle)](docs/database/query-results.png)
 
 Диаграммалар docs/analysis/ папкасында орналасқан.
+
+## Интерфейс
+
+Дизайн жүйенің 7 экранын және экрандар арасындағы өтулерді сипаттайды. Файлдар docs/ui/ папкасында (PNG және draw.io).
+
+- [Навигация диаграммасы](docs/ui/navigation.png)
+- [01 Кіру](docs/ui/screens/01-login.png) · [тексеру қателері](docs/ui/screens/01-login-error.png)
+- [02 Басты бет](docs/ui/screens/02-home.png)
+- [03 Болжам формасы](docs/ui/screens/03-forecast-form.png) · [тексеру қателері](docs/ui/screens/03-forecast-form-error.png)
+- [04 Болжам нәтижесі](docs/ui/screens/04-forecast-result.png)
+- [05 Болжам қатесі](docs/ui/screens/05-forecast-error.png)
+- [06 Болжамдар тізімі](docs/ui/screens/06-forecast-list.png)
+- [07 Ескертулер](docs/ui/screens/07-alerts.png)
+- [Интерфейсті бағалау (сыныптас тексеруі)](docs/ui/evaluation.md)
+
+Т1–Т8 = жоғарыдағы «Талаптар» тізімінің нөмірлері.
+
+### Түстер
+
+| Мақсаты | Түс |
+|---|---|
+| Негізгі (header, батырма) | көк #1a73e8 |
+| Күй pending | сары #f9ab00 |
+| Күй ready | жасыл #188038 |
+| Күй failed, қате | қызыл #d93025 |
+| Қосымша мәтін, жиек | сұр #5f6368 |
+
+### Экрандар мен деректер қоры сәйкестігі
+
+| Экран | Талап | Кесте және бағандар |
+|---|---|---|
+| 01 Кіру | Т8 | users.email, users.password_hash |
+| 02 Басты бет | Т1 | traffic_measurements, road_segments |
+| 03 Болжам формасы | Т3 | forecasts.user_id, period_start, period_end, created_at, status; forecast_segments.segment_id |
+| 04 Болжам нәтижесі | Т4, Т7 | forecast_segments.congestion_level, predicted_speed |
+| 05 Болжам қатесі | Т4 | forecasts.status = failed |
+| 06 Болжамдар тізімі | Т3, Т4 | forecasts, users |
+| 07 Ескертулер | Т6 | alerts |
